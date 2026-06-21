@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Netflix Clone
 
 A modern Netflix-inspired frontend built with React, TypeScript, and Tailwind CSS.
@@ -84,3 +85,6 @@ src/
 ## License
 
 MIT
+=======
+# Netflix-Frontend-Project
+>>>>>>> 1dbd8c72730d4fd2bfb23bcf1cc8688849f64fac
