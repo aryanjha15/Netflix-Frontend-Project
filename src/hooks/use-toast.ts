@@ -1,15 +1,14 @@
 import * as React from "react"
 
-import type { Toast, ToastActionElement, ToastProps } from "@/components/ui/toaster"
 
 const TOAST_LIMIT = 1
 const TOAST_REMOVE_DELAY = 1000000
 
-type ToasterToast = Toast & {
+type ToasterToast = {
   id: string
   title?: React.ReactNode
   description?: React.ReactNode
-  action?: ToastActionElement
+  action?: React.ReactNode
   open?: boolean
   onOpenChange?: (open: boolean) => void
 }
@@ -134,9 +133,9 @@ function dispatch(action: Action) {
   })
 }
 
-type Toast = Omit<ToasterToast, "id">
+type ToastData = Omit<ToasterToast, "id">
 
-function toast(props: Toast) {
+function toast(props: ToastData) {
   const id = genId()
 
   const update = (props: ToasterToast) =>
@@ -152,7 +151,7 @@ function toast(props: Toast) {
       ...props,
       id,
       open: true,
-      onOpenChange: (open) => {
+      onOpenChange: (open: boolean) => {
         if (!open) dismiss()
       },
     },
